@@ -107,3 +107,9 @@ class TestStructureCondenser(RobocrysTest):
         assert data["components"][0]["molecule_name"] is None
         assert data["components"][0]["sites"] == [0, 0, 2, 2, 2, 2]
         assert data["component_makeup"] == [0]
+
+    def test_condense_structure_orientation(self):
+        """Test the orientation of a layer prints as plain Miller indices."""
+        data = StructureCondenser().condense_structure(self.get_structure("MoWS4"))
+
+        assert str(data["components"][0]["orientation"]) == "(0, 0, 1)"

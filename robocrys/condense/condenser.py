@@ -312,10 +312,15 @@ class StructureCondenser:
             else:
                 molecule_name = None
 
+            # pymatgen gives the orientation as numpy ints
+            orientation = component["orientation"]
+            if orientation is not None:
+                orientation = tuple(int(i) for i in orientation)
+
             new_components[i] = {
                 "formula": formula,
                 "dimensionality": component["dimensionality"],
-                "orientation": component["orientation"],
+                "orientation": orientation,
                 "molecule_name": molecule_name,
                 "sites": sites,
             }
