@@ -68,6 +68,13 @@ class TestStructureCondenser(RobocrysTest):
         # check vdw heterostructure information doesn't exist
         assert data["vdw_heterostructure_info"] is None
 
+    def test_condense_structure_input_cell(self):
+        """Test condensing the structure in its own cell."""
+        sc = StructureCondenser(use_conventional_cell=False)
+        data = sc.condense_structure(self.tin_dioxide)
+
+        assert data["mineral"]["type"] == "Rutile"
+
     def test_condense_structure_sym(self):
         """Test nothing changes when we use symmetry to reduce components."""
         sc = StructureCondenser(use_symmetry_equivalent_sites=True)

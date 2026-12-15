@@ -109,8 +109,6 @@ class StructureCondenser:
         sga = SpacegroupAnalyzer(structure, symprec=self.symprec)
         if self.use_conventional_cell:
             structure = sga.get_conventional_standard_structure()
-        else:
-            structure = sga.get_symmetrized_structure()
 
         bonded_structure = self.near_neighbors.get_bonded_structure(structure)
 
